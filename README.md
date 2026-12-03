@@ -201,7 +201,14 @@ find librelane/runs/lab01 -name '*metrics*' -o -name '*lvs*' -o -name '*drc*'
 make openroad RUN=lab01
 make klayout RUN=lab01
 ```
-
+หรือคำสั่งเต็ม เปิด้วย OpenROAD
+```bash
+librelane --pdk ihp-sg13g2 --last-run --flow OpenInOpenRoad librelane/config.yaml
+```
+เปิดด้วย Klayout
+```bash
+librelane --pdk ihp-sg13g2 --last-run --flow OpenInKlayout librelane/config.yaml
+```
 เกณฑ์ตรวจ timing คือ setup/hold WNS ≥ 0, TNS = 0 และจำนวน violations = 0 สำหรับ corners ที่ใช้ ตรวจ unconstrained endpoints และ timing exceptions ก่อนตีความตัวเลข สำหรับ layout ตรวจ DRC, antenna, density และ LVS แยกจากกัน และยืนยัน deck ตรวจ GDS ที่จะส่งจริง ตรวจรายการ exception `Checker.IllegalOverlap` ที่สืบทอดจาก template และให้ผู้รับผิดชอบ signoff ประเมินรายการ overlap จาก Magic extraction
 
 ## 8. รัน Gate-Level Simulation
