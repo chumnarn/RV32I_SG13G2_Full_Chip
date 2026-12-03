@@ -1,0 +1,66 @@
+meta:
+  version: 3
+  flow: Chip
+  substituting_steps:
+    # Retain the official template's exception for Magic overlap extraction.
+    Checker.IllegalOverlap: null
+
+DESIGN_NAME: chip_top
+VERILOG_DEFINES: [FUNCTIONAL]
+VERILOG_POWER_DEFINE: USE_POWER_PINS
+VERILOG_FILES:
+- dir::../src/chip_core.v
+- dir::../src/chip_top.v
+- dir::../src/cpu/EX.v
+- dir::../src/cpu/ID.v
+- dir::../src/cpu/MEM.v
+- dir::../src/cpu/PC_reg.v
+- dir::../src/cpu/WB.v
+- dir::../src/cpu/csr_read.v
+- dir::../src/cpu/immgen.v
+- dir::../src/cpu/reg_file.v
+- dir::../src/cpu/top.v
+
+PAD_SOUTH: [clk_pad, rst_n_pad, boot_write_pad, boot_run_pad, vss_pad, vdd_pad]
+
+PAD_WEST: [boot_data7_pad, boot_data6_pad, boot_data5_pad, boot_data4_pad, boot_data3_pad, boot_data2_pad, boot_data1_pad, boot_data0_pad]
+
+PAD_NORTH: [mailbox7_pad, mailbox6_pad, mailbox5_pad, mailbox4_pad, mailbox3_pad, mailbox2_pad, mailbox1_pad, mailbox0_pad]
+
+PAD_EAST: [done_pad, valid_pad, iovdd_pad, iovss_pad]
+
+VDD_NETS: [VDD]
+GND_NETS: [VSS]
+CLOCK_PORT: clk_PAD
+CLOCK_NET: clk_pad/p2c
+CLOCK_PERIOD: 100
+IO_DELAY_CONSTRAINT: 10
+PNR_SDC_FILE: dir::chip_top.sdc
+SIGNOFF_SDC_FILE: dir::chip_top.sdc
+FALLBACK_SDC: dir::chip_top.sdc
+
+FP_SIZING: absolute
+DIE_AREA: [0, 0, 1600, 1600]
+CORE_AREA: [365, 365, 1235, 1235]
+PL_TARGET_DENSITY_PCT: 65
+PL_RESIZER_HOLD_SLACK_MARGIN: 0.02
+GRT_RESIZER_HOLD_SLACK_MARGIN: 0.02
+GRT_ALLOW_CONGESTION: false
+
+PDN_CORE_RING: true
+PDN_CORE_RING_CONNECT_TO_PADS: true
+PDN_ENABLE_PINS: false
+PDN_CORE_RING_VWIDTH: 15
+PDN_CORE_RING_HWIDTH: 15
+PDN_CORE_RING_VSPACING: 5
+PDN_CORE_RING_HSPACING: 5
+PDN_CFG: dir::pdn_cfg.tcl
+
+PAD_BONDPAD_NAME: bondpad_70x70_novias
+EXTRA_GDS:
+- dir::../ip/sg13g2_bondpad_70x70_novias/gds/bondpad_70x70_novias.gds
+EXTRA_LEFS:
+- dir::../ip/sg13g2_bondpad_70x70_novias/lef/bondpad_70x70_novias.lef
+IGNORE_DISCONNECTED_MODULES: [bondpad_70x70_novias]
+MAGIC_EXT_UNIQUE: notopports
+PRIMARY_GDSII_STREAMOUT_TOOL: klayout

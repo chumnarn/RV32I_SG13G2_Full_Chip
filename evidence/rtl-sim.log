@@ -1,0 +1,4 @@
+VCD info: dumpfile build/chip.vcd opened for output.
+PASS mailbox=a5 valid=1 done=1
+PASS mailbox=00 valid=1 done=1
+tests/tb_chip.sv:85: $finish called at 19502000 (1ps)

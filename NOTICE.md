@@ -1,0 +1,5 @@
+# Source and modifications
+
+- CPU source [WilliamHHL/RISCV_core_rv32i](https://github.com/WilliamHHL/RISCV_core_rv32i/tree/9d2219502c9f099e269007365a1699c9731f2ffc/Multicycle_nonpipeline), commit `9d2219502c9f099e269007365a1699c9731f2ffc`, Apache-2.0. ID, EX, WB, CSR, PC, immediate and register-file RTL come from the multicycle variant. `top.v` was adapted for external instruction delivery, mailbox exposure, and a regression-controlled simulation lifecycle. `MEM.v` is a lab implementation of the original timing interface.
+- Pad wrapper, flow configuration, SDC, PDN and bondpad views derive from the [IHP LibreLane template](https://github.com/IHP-GmbH/ihp-sg13-librelane-template/tree/2c7d3b39580f9d165306a008608b8fb28c616a02), commit `2c7d3b39580f9d165306a008608b8fb28c616a02`, Apache-2.0. The lab changes the pad list, memory implementation, timing model, and tool/PDK pairing. Bondpad views are retained unchanged.
+- Flow pins [LibreLane 3.0.17](https://github.com/librelane/librelane/releases/tag/3.0.17) and [IHP Open PDK c4b8b4e5](https://github.com/IHP-GmbH/IHP-Open-PDK/tree/c4b8b4e5e7a05f375cca3815d51b3a37721fbf5c).

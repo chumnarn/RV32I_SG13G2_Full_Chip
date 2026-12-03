@@ -1,0 +1,47 @@
+[10:00:21] INFO     Check for Lint errors clear.                  checker.py:131
+[10:00:59] INFO     Check for Unmapped Yosys instances clear.     checker.py:131
+[10:00:59] INFO     Check for Yosys check errors clear.           checker.py:131
+  Total                                 24879  799092.98
+  Total                                 25028 1372892.98
+  Total                                 25028 1372892.98
+  Total                                 25028 1372892.98
+  Total                                 25028 1372892.98
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+  Total                                 25028 1372892.98
+  Total                                 25028 1372892.98
+  Total                                 28258 1396335.03
+  Total                                 28258 1396335.03
+  Total                                 28970 1409618.25
+  Total                                 28970 1409618.25
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0033] No hold violations found.
+  Total                                 28970 1409618.25
+Total          1375090        157192           11.43%             0 /  0 /  0
+  Total                                 28970 1409618.25
+  Total                                 28974 1409640.02
+[INFO DRT-0199]   Number of violations = 11540.
+[INFO DRT-0199]   Number of violations = 5158.
+[INFO DRT-0199]   Number of violations = 4568.
+[INFO DRT-0199]   Number of violations = 80.
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0199]   Number of violations = 445.
+[INFO DRT-0199]   Number of violations = 60.
+[INFO DRT-0199]   Number of violations = 48.
+[INFO DRT-0199]   Number of violations = 0.
+  Total                                 28994 1409748.89
+[10:21:32] INFO     Check for Routing DRC errors clear.           checker.py:131
+  Total                                 66211 1700666.15
+                    [INFO PSM-0040] All shapes on net VDD are
+                    [INFO PSM-0040] All shapes on net VSS are
+[10:24:28] INFO     Check for XOR differences clear.              checker.py:131
+[10:30:35] INFO     Check for KLayout antenna errors clear.       checker.py:131
+ERROR:
+ERROR: RuntimeError: Could not find the 'SG13_dev' PCell library in the current
+[10:30:41] ERROR    Subprocess had a non-zero exit.                 step.py:1383
+[10:30:41] ERROR    Last 10 line(s):                                step.py:1388
+                    ERROR: RuntimeError: Could not find the
+[10:30:41] ERROR    Full log file:                                  step.py:1391
+[10:30:41] ERROR    The following error was encountered while    __main__.py:189
+[10:30:41] ERROR    LibreLane will now quit.                     __main__.py:190
+[10:32:56] ERROR    The flow has encountered an unexpected       __main__.py:185
