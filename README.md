@@ -124,11 +124,11 @@ make openroad RUN=pads-lab01
 หรือคำสั่งเต็ม เปิด้วย OpenROAD
 ```bash
 librelane --pdk ihp-sg13g2 --last-run --flow OpenInOpenRoad librelane/config.yaml
-```bash
+```
 เปิดด้วย Klayout
 ```bash
-librelane --pdk ihp-sg13g2 --last-run --flow OpenInOpenRoad librelane/config.yaml
-```bash
+librelane --pdk ihp-sg13g2 --last-run --flow OpenInKlayout librelane/config.yaml
+```
 
 | ด้านตาม config | Instance เรียงตามรายการใน YAML |
 | --- | --- |
@@ -149,11 +149,11 @@ make openroad RUN=pdn-lab01
 หรือคำสั่งเต็ม เปิด้วย OpenROAD
 ```bash
 librelane --pdk ihp-sg13g2 --last-run --flow OpenInOpenRoad librelane/config.yaml
-```bash
+```
 เปิดด้วย Klayout
 ```bash
-librelane --pdk ihp-sg13g2 --last-run --flow OpenInOpenRoad librelane/config.yaml
-```bash
+librelane --pdk ihp-sg13g2 --last-run --flow OpenInKlayout librelane/config.yaml
+```
 
 
 `VDD/VSS` เป็น core domain และ `IOVDD/IOVSS` เป็น I/O domain nominal core 1.2 V และ I/O 3.3 V ตาม models ใน PDK ตรวจขอบเขตไฟเลี้ยงและข้อกำหนด pad จากเอกสาร IHP ก่อนต่อบอร์ดจริง ใน DEF ตรวจ `SPECIALNETS`, การเชื่อมจาก VDD/VSS pad ไปยัง core ring, ทางผ่าน straps และ standard-cell rails และการแยก rail ของ I/O
