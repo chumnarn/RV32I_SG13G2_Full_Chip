@@ -121,7 +121,7 @@ make pads RUN=lab01
 find librelane/runs/pads-lab01 -path '*padring*' -name 'chip_top.def'
 make openroad RUN=pads-lab01
 ```
-หรือคำสั่งเต็ม เปิด้วย OpenROAD
+หรือคำสั่งเต็ม เปิดด้วย OpenROAD
 ```bash
 librelane --pdk ihp-sg13g2 --last-run --flow OpenInOpenRoad librelane/config.yaml
 ```
@@ -146,7 +146,7 @@ make pdn RUN=lab01
 find librelane/runs/pdn-lab01 -path '*generatepdn*' -name 'chip_top.def'
 make openroad RUN=pdn-lab01
 ```
-หรือคำสั่งเต็ม เปิด้วย OpenROAD
+หรือคำสั่งเต็ม เปิดด้วย OpenROAD
 ```bash
 librelane --pdk ihp-sg13g2 --last-run --flow OpenInOpenRoad librelane/config.yaml
 ```
@@ -165,7 +165,13 @@ librelane --pdk ihp-sg13g2 --last-run --flow OpenInKlayout librelane/config.yaml
 ```bash
 # รันถึง GDS ที่มี seal ring
 make sealed RUN=lab01 JOBS=4
+```
+เปิดดู layout ด้วย OpenROAD
+```bash
+librelane --pdk ihp-sg13g2 --last-run --flow OpenInOpenRoad librelane/config.yaml
+```
 
+```bash
 # รันครบขั้น fill, density, DRC และ LVS
 make full RUN=lab01 JOBS=4
 ```
@@ -201,7 +207,7 @@ find librelane/runs/lab01 -name '*metrics*' -o -name '*lvs*' -o -name '*drc*'
 make openroad RUN=lab01
 make klayout RUN=lab01
 ```
-หรือคำสั่งเต็ม เปิด้วย OpenROAD
+หรือคำสั่งเต็ม เปิดด้วย OpenROAD
 ```bash
 librelane --pdk ihp-sg13g2 --last-run --flow OpenInOpenRoad librelane/config.yaml
 ```
